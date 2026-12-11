@@ -4,6 +4,7 @@ import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { FilmGrain } from "@/components/FilmGrain";
 import { CustomScrollbar } from "@/components/CustomScrollbar";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import "./globals.css";
 
 const instrumentSans = Instrument_Sans({
@@ -38,9 +39,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navbar />
           <CustomScrollbar />
           <FilmGrain />
-          <main id="main-content" className="relative z-10">
+          <main id="main-content" className="relative z-10 mb-[98svh] bg-black">
             {children}
           </main>
+          <Footer />
         </SmoothScrollProvider>
       </body>
     </html>
