@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --border: #ffffff1a;
+  --ring: #737373;
+  --radius: 0.625rem;
+  --fondo-modulo: linear-gradient(180deg, #181c21 0%, #0d1013 100%);
+  --borde-modulo: inset 0 0 0 1px #ffffff0d;
+  --ease-expo-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cubic-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-editorial: cubic-bezier(0.33, 0.05, 0.4, 1);
+  --ease-scrim: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --border: #ffffff1a;
+  --ring: #737373;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-instrument-sans), "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Lenis smooth scroll base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Hide native browser scrollbar in favor of custom Lenis-synced scrollbar */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reusable dark glass module surface */
+.surface-modulo {
+  background: var(--fondo-modulo);
+  box-shadow: var(--borde-modulo), 0 18px 48px rgba(0, 0, 0, 0.48);
+}
+
+/* Shared atmospheric skies */
+.sky-silver {
+  background: radial-gradient(
+    ellipse at 50% 46%,
+    #eef2f7 0%,
+    #d6dde6 45%,
+    #aab6c5 100%
+  );
+}
+
+.sky-night {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    #667a96 0%,
+    #455873 26%,
+    #2f3e54 58%,
+    #212c3d 100%
+  );
+}
+
+.sky-space {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    #0e0704 0%,
+    #050406 24%,
+    #020204 58%,
+    #000002 100%
+  );
+}
+
+/* Keyframes */
+@keyframes halo-respira {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes aviso-flotante-hilo {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+/* Parenthesized CTA hover micro-interaction */
+.cta-paren-left,
+.cta-paren-right {
+  display: inline-block;
+  color: rgba(250, 250, 250, 0.45);
+  transition:
+    transform 320ms var(--ease-expo-out),
+    color 320ms var(--ease-expo-out);
+}
+
+.cta-paren:hover .cta-paren-left,
+.cta-paren:focus-visible .cta-paren-left {
+  transform: translateX(3px);
+  color: rgba(250, 250, 250, 1);
+}
+
+.cta-paren:hover .cta-paren-right,
+.cta-paren:focus-visible .cta-paren-right {
+  transform: translateX(-3px);
+  color: rgba(250, 250, 250, 1);
+}
